@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Units Conversion Worksheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .worksheet {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .unit-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: transform 0.2s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .unit-type {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .absolute { background: #e74c3c; }
+        .relative { background: #27ae60; }
+        .viewport { background: #f39c12; }
+
+        .conversion-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .conversion-table th {
+            background: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .conversion-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .conversion-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .exercise {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .exercise h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .question {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #fff;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .input-group input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 100px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .check-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .check-btn:hover {
+            background: #229954;
+        }
+
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .visual-demo {
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+        }
+
+        .demo-box {
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .tips {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .tips h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .tips ul {
+            color: #856404;
+            margin-left: 20px;
+        }
+
+        .score-board {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .conversion-table th,
+            .conversion-table td {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="worksheet">
+        <div class="header">
+            <h1>CSS Units Conversion Worksheet</h1>
+            <p>Master the art of converting between CSS units</p>
+        </div>
+
+        <!-- Unit Types Overview -->
+        <div class="section">
+            <h2>CSS Unit Types</h2>
+            
+            <div class="unit-card">
+                <span class="unit-type absolute">Absolute</span>
+                <h3>Absolute Units</h3>
+                <p><strong>Fixed size units that don't change based on other elements.</strong></p>
+                <p><strong>px</strong> (pixels), <strong>pt</strong> (points), <strong>in</strong> (inches), <strong>cm</strong> (centimeters), <strong>mm</strong> (millimeters)</p>
+            </div>
+
+            <div class="unit-card">
+                <span class="unit-type relative">Relative</span>
+                <h3>Relative Units</h3>
+                <p><strong>Size depends on the parent element or root element.</strong></p>
+                <p><strong>em</strong> (relative to parent font-size), <strong>rem</strong> (relative to root font-size), <strong>%</strong> (percentage of parent)</p>
+            </div>
+
+            <div class="unit-card">
+                <span class="unit-type viewport">Viewport</span>
+                <h3>Viewport Units</h3>
+                <p><strong>Size based on the browser viewport (visible area).</strong></p>
+                <p><strong>vw</strong> (viewport width), <strong>vh</strong> (viewport height), <strong>vmin</strong> (smaller of vw/vh), <strong>vmax</strong> (larger of vw/vh)</p>
+            </div>
+        </div>
+
+        <!-- Conversion Reference -->
+        <div class="section">
+            <h2>Conversion Reference Chart</h2>
+            
+            <table class="conversion-table">
+                <thead>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Equivalent</th>
+                        <th>Context</th>
+                        <th>Best Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1rem</strong></td>
+                        <td>16px (default)</td>
+                        <td>Root font-size</td>
+                        <td>Typography, spacing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1em</strong></td>
+                        <td>Parent font-size</td>
+                        <td>Parent element</td>
+                        <td>Component-relative sizing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>100%</strong></td>
+                        <td>Full parent size</td>
+                        <td>Parent element</td>
+                        <td>Layout containers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1vw</strong></td>
+                        <td>1% of viewport width</td>
+                        <td>Browser window</td>
+                        <td>Responsive design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1vh</strong></td>
+                        <td>1% of viewport height</td>
+                        <td>Browser window</td>
+                        <td>Full-height sections</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1pt</strong></td>
+                        <td>1.33px (approx)</td>
+                        <td>Fixed</td>
+                        <td>Print styles</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Visual Examples -->
+        <div class="section">
+            <h2>Visual Examples</h2>
+            
+            <div class="visual-demo">
+                <h3>Font Size Examples (assuming 16px base)</h3>
+                <div class="demo-box" style="font-size: 16px;">16px = 1rem = 1em (base)</div>
+                <div class="demo-box" style="font-size: 24px;">24px = 1.5rem = 1.5em</div>
+                <div class="demo-box" style="font-size: 32px;">32px = 2rem = 2em</div>
+                <div class="demo-box" style="font-size: 12px;">12px = 0.75rem = 0.75em</div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>Width Examples</h3>
+                <div class="demo-box" style="width: 50%; margin: 10px 0;">50% of container width</div>
+                <div class="demo-box" style="width: 25vw; margin: 10px 0;">25vw (25% of viewport width)</div>
+                <div class="demo-box" style="width: 200px; margin: 10px 0;">200px (fixed width)</div>
+            </div>
+        </div>
+
+        <!-- Practice Exercises -->
+        <div class="section">
+            <h2>Practice Exercises</h2>
+            
+            <div class="score-board">
+                <h3>Your Score: <span id="score">0</span> / <span id="total">0</span></h3>
+                <p>Correct: <span id="correct">0</span> | Incorrect: <span id="incorrect">0</span></p>
+            </div>
+
+            <!-- Exercise 1: px to rem -->
+            <div class="exercise">
+                <h4>Exercise 1: Convert Pixels to REM (base font-size: 16px)</h4>
+                
+                <div class="question">
+                    <p><strong>Convert 24px to rem:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q1" step="0.1" placeholder="0.0"> rem
+                        <button class="check-btn" onclick="checkAnswer('q1', 1.5, '24px ÷ 16px = 1.5rem')">Check</button>
+                    </div>
+                    <div id="result1" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>Convert 12px to rem:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q2" step="0.1" placeholder="0.0"> rem
+                        <button class="check-btn" onclick="checkAnswer('q2', 0.75, '12px ÷ 16px = 0.75rem')">Check</button>
+                    </div>
+                    <div id="result2" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>Convert 40px to rem:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q3" step="0.1" placeholder="0.0"> rem
+                        <button class="check-btn" onclick="checkAnswer('q3', 2.5, '40px ÷ 16px = 2.5rem')">Check</button>
+                    </div>
+                    <div id="result3" class="result" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Exercise 2: rem to px -->
+            <div class="exercise">
+                <h4>Exercise 2: Convert REM to Pixels (base font-size: 16px)</h4>
+                
+                <div class="question">
+                    <p><strong>Convert 1.25rem to px:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q4" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q4', 20, '1.25rem × 16px = 20px')">Check</button>
+                    </div>
+                    <div id="result4" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>Convert 0.875rem to px:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q5" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q5', 14, '0.875rem × 16px = 14px')">Check</button>
+                    </div>
+                    <div id="result5" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>Convert 3rem to px:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q6" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q6', 48, '3rem × 16px = 48px')">Check</button>
+                    </div>
+                    <div id="result6" class="result" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Viewport Units -->
+            <div class="exercise">
+                <h4>Exercise 3: Viewport Units (assuming 1200px viewport width)</h4>
+                
+                <div class="question">
+                    <p><strong>Convert 50vw to px:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q7" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q7', 600, '50vw = 50% of 1200px = 600px')">Check</button>
+                    </div>
+                    <div id="result7" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>Convert 25vw to px:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q8" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q8', 300, '25vw = 25% of 1200px = 300px')">Check</button>
+                    </div>
+                    <div id="result8" class="result" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Percentage Conversions -->
+            <div class="exercise">
+                <h4>Exercise 4: Percentage Conversions (parent width: 800px)</h4>
+                
+                <div class="question">
+                    <p><strong>Convert 75% to px:</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q9" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q9', 600, '75% of 800px = 600px')">Check</button>
+                    </div>
+                    <div id="result9" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>What percentage is 200px of 800px parent?</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q10" placeholder="0"> %
+                        <button class="check-btn" onclick="checkAnswer('q10', 25, '200px ÷ 800px × 100 = 25%')">Check</button>
+                    </div>
+                    <div id="result10" class="result" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Exercise 5: Mixed Conversions -->
+            <div class="exercise">
+                <h4>Exercise 5: Challenge Questions</h4>
+                
+                <div class="question">
+                    <p><strong>If root font-size is 18px, what is 2rem in px?</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q11" placeholder="0"> px
+                        <button class="check-btn" onclick="checkAnswer('q11', 36, '2rem × 18px = 36px')">Check</button>
+                    </div>
+                    <div id="result11" class="result" style="display:none;"></div>
+                </div>
+
+                <div class="question">
+                    <p><strong>Convert 1.5em to rem (parent font-size: 20px, root: 16px):</strong></p>
+                    <div class="input-group">
+                        <input type="number" id="q12" step="0.1" placeholder="0.0"> rem
+                        <button class="check-btn" onclick="checkAnswer('q12', 1.875, '1.5em = 30px, 30px ÷ 16px = 1.875rem')">Check</button>
+                    </div>
+                    <div id="result12" class="result" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips and Best Practices -->
+        <div class="section">
+            <h2>Tips and Best Practices</h2>
+            
+            <div class="tips">
+                <h4>💡 Pro Tips for CSS Unit Conversions</h4>
+                <ul>
+                    <li><strong>Use rem for typography</strong> - Makes text scalable and accessible</li>
+                    <li><strong>Use % for layout widths</strong> - Creates responsive designs</li>
+                    <li><strong>Use px for borders and small details</strong> - Ensures pixel-perfect designs</li>
+                    <li><strong>Use vw/vh for full-screen elements</strong> - Perfect for hero sections</li>
+                    <li><strong>Avoid mixing too many unit types</strong> - Keep it consistent for easier maintenance</li>
+                    <li><strong>Remember: 1rem = root font-size</strong> - Usually 16px by default</li>
+                    <li><strong>Test on different screen sizes</strong> - Relative units behave differently</li>
+                </ul>
+            </div>
+
+            <div class="tips">
+                <h4>🧮 Quick Conversion Formulas</h4>
+                <ul>
+                    <li><strong>px to rem:</strong> pixel value ÷ root font-size</li>
+                    <li><strong>rem to px:</strong> rem value × root font-size</li>
+                    <li><strong>px to %:</strong> (pixel value ÷ parent size) × 100</li>
+                    <li><strong>vw to px:</strong> (vw value ÷ 100) × viewport width</li>
+                    <li><strong>px to vw:</strong> (pixel value ÷ viewport width) × 100</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let total = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        function checkAnswer(inputId, correctAnswer, explanation) {
+            const input = document.getElementById(inputId);
+            const result = document.getElementById('result' + inputId.slice(1));
+            const userAnswer = parseFloat(input.value);
+            
+            total++;
+            
+            if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+                result.className = 'result correct';
+                result.innerHTML = `✅ Correct! ${explanation}`;
+                score++;
+                correct++;
+            } else {
+                result.className = 'result incorrect';
+                result.innerHTML = `❌ Incorrect. The answer is ${correctAnswer}. ${explanation}`;
+                incorrect++;
+            }
+            
+            result.style.display = 'block';
+            updateScore();
+            
+            // Disable the button and input after answering
+            input.disabled = true;
+            event.target.disabled = true;
+            event.target.style.background = '#95a5a6';
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = total;
+            document.getElementById('correct').textContent = correct;
+            document.getElementById('incorrect').textContent = incorrect;
+        }
+
+        // Reset function for practice
+        function resetWorksheet() {
+            score = 0;
+            total = 0;
+            correct = 0;
+            incorrect = 0;
+            
+            // Reset all inputs and buttons
+            const inputs = document.querySelectorAll('input');
+            const buttons = document.querySelectorAll('.check-btn');
+            const results = document.querySelectorAll('.result');
+            
+            inputs.forEach(input => {
+                input.value = '';
+                input.disabled = false;
+            });
+            
+            buttons.forEach(button => {
+                button.disabled = false;
+                button.style.background = '#27ae60';
+            });
+            
+            results.forEach(result => {
+                result.style.display = 'none';
+            });
+            
+            updateScore();
+        }
+
+        // Add reset button functionality
+        window.addEventListener('load', function() {
+            const resetBtn = document.createElement('button');
+            resetBtn.textContent = '🔄 Reset Worksheet';
+            resetBtn.className = 'check-btn';
+            resetBtn.style.background = '#e74c3c';
+            resetBtn.style.margin = '20px auto';
+            resetBtn.style.display = 'block';
+            resetBtn.onclick = resetWorksheet;
+            
+            document.querySelector('.score-board').appendChild(resetBtn);
+        });
+    </script>
+</body>
+</html>
